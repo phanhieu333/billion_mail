@@ -69,7 +69,7 @@ export default defineConfig({
 	server: {
 		proxy: {
 			'/api': {
-				target: server.address,
+				target: 'http://localhost:5679/',
 				secure: false,
 				changeOrigin: true,
 				pathRewrite: { '^/api': '' },
