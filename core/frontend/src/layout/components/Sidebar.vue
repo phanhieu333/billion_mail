@@ -51,6 +51,8 @@ import { RouterLink } from 'vue-router'
 import { useMenuStore, useGlobalStore, useUserStore } from '@/store'
 import { menuList } from '@/router/router'
 
+const userAllowedMenuKeys = ['overview', 'market', 'template']
+
 const { t } = useI18n()
 
 const route = useRoute()
@@ -68,7 +70,13 @@ const activeMenuKey = computed(() => {
 
 // 路由菜单
 const routerMenus = computed(() => {
-	return menuStore.menuList.filter(route => route.meta && !route.meta.hidden)
+	return menuStore.menuList.filter((route: any) => {
+		if (!route.meta || route.meta.hidden) return false
+		if (!userStore.isAdmin) {
+			return userAllowedMenuKeys.includes(String(route.meta.key))
+		}
+		return true
+	})
 })
 
 // 导航菜单选项

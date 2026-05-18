@@ -1,16 +1,17 @@
 package rbac
 
 import (
-	"billionmail-core/api/rbac/v1"
+	v1 "billionmail-core/api/rbac/v1"
 	"billionmail-core/internal/consts"
 	"billionmail-core/internal/service/public"
 	service "billionmail-core/internal/service/rbac"
 	"context"
 	"fmt"
+	"time"
+
 	"github.com/gogf/gf/util/gconv"
 	"github.com/gogf/gf/v2/errors/gerror"
 	"github.com/gogf/gf/v2/frame/g"
-	"time"
 )
 
 // Login handles user login
@@ -119,6 +120,7 @@ func (c *ControllerV1) Login(ctx context.Context, req *v1.LoginReq) (res *v1.Log
 	res.Data.Token = token
 	res.Data.RefreshToken = refreshToken
 	res.Data.TTL = gconv.Int64(service.JWT().AccessExpiry.Seconds())
+	res.Data.Roles = roleNames
 
 	// Set account basic information
 	res.Data.AccountInfo.Id = account.AccountId

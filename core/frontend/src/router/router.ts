@@ -43,7 +43,7 @@ menuList = menuList.reduce((p: RouteRecordRaw[], v: RouteRecordRaw) => {
 	const routeIndex = routesReflectList.findIndex(item => item == v.meta!.title)
 	p[routeIndex] = v
 	return p
-}, [] as RouteRecordRaw[])
+}, [] as RouteRecordRaw[]).filter(Boolean)
 
 const otherArray: RouteRecordRaw[] = []
 

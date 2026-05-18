@@ -5,8 +5,9 @@ import (
 	"billionmail-core/internal/service/public"
 	"billionmail-core/internal/service/rbac"
 	"context"
-	"github.com/gogf/gf/v2/frame/g"
 	"time"
+
+	"github.com/gogf/gf/v2/frame/g"
 )
 
 // Initialize RBAC related table structures
@@ -171,6 +172,17 @@ func init() {
 			"account_id": adminId,
 			"role_id":    adminRoleId,
 		})
+
+		// Create "user" role if it doesn't exist (limited access: overview, email marketing, send API)
+		userRoleIdVal, err := g.DB().Model("role").Where("role_name = ?", "user").Value("role_id")
+		if err != nil {
+			g.Log().Error(context.Background(), "Failed to check user role:", err)
+		} else if userRoleIdVal == nil {
+			_, err = rbac.Role().Create(context.Background(), "user", "Regular user with limited access to overview, email marketing and send API", 1)
+			if err != nil {
+				g.Log().Error(context.Background(), "Failed to create user role:", err)
+			}
+		}
 
 		// Generate default API Token
 		var api_token string

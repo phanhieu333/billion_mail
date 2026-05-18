@@ -130,6 +130,7 @@ interface LoginResponse {
 	token: string
 	refresh_token: string
 	ttl: number
+	roles: string[]
 }
 
 const handleLogin = async () => {
@@ -142,6 +143,7 @@ const handleLogin = async () => {
 				token: res.token,
 				refresh_token: res.refresh_token,
 				ttl: res.ttl,
+				roles: res.roles || [],
 			})
 			setTimeout(() => {
 				router.push('/')

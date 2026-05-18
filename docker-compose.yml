@@ -23,7 +23,7 @@ services:
     redis-billionmail:
       image: redis:7.4.2-alpine
       hostname: redis
-      entrypoint: ["/bin/sh","/redis-conf.sh"]
+      # entrypoint: ["/bin/sh","/redis-conf.sh"]
       volumes:
         - ./redis-data:/data
         - ./conf/redis/redis-conf.sh:/redis-conf.sh

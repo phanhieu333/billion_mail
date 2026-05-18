@@ -2,6 +2,7 @@ package v1
 
 import (
 	"billionmail-core/utility/types/api_v1"
+
 	"github.com/gogf/gf/v2/frame/g"
 )
 
@@ -18,9 +19,10 @@ type LoginReq struct {
 type LoginRes struct {
 	api_v1.StandardRes
 	Data struct {
-		Token        string `json:"token" dc:"JWT token"`
-		RefreshToken string `json:"refreshToken" dc:"Refresh token"`
-		TTL          int64  `json:"ttl" dc:"Token lifetime (in seconds)"`
+		Token        string   `json:"token" dc:"JWT token"`
+		RefreshToken string   `json:"refreshToken" dc:"Refresh token"`
+		TTL          int64    `json:"ttl" dc:"Token lifetime (in seconds)"`
+		Roles        []string `json:"roles" dc:"User role names"`
 		AccountInfo  struct {
 			Id       int64  `json:"id" dc:"Account ID"`
 			Username string `json:"username" dc:"Username"`
