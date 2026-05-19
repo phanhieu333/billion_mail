@@ -103,7 +103,58 @@
 			"sequences": "Sequences",
 			"leads": "Leads",
 			"enrichment": "Enrichment",
-			"videoOutreach": "ビデオアウトリーチ"
+			"videoOutreach": "ビデオアウトリーチ",
+			"users": "ユーザー管理"
+		}
+	},
+	"users": {
+		"title": "ユーザー管理",
+		"addUser": "ユーザー追加",
+		"noUsers": "ユーザーが見つかりません",
+		"columns": {
+			"username": "ユーザー名",
+			"email": "メールアドレス",
+			"role": "役割",
+			"status": "ステータス",
+			"createTime": "作成日時",
+			"actions": "操作"
+		},
+		"status": {
+			"enabled": "有効",
+			"disabled": "無効"
+		},
+		"actions": {
+			"resetPassword": "パスワードリセット"
+		},
+		"form": {
+			"addTitle": "ユーザー追加",
+			"editTitle": "ユーザー編集",
+			"username": "ユーザー名",
+			"usernamePlaceholder": "ユーザー名を入力",
+			"usernameRequired": "ユーザー名は必須です",
+			"password": "パスワード",
+			"passwordPlaceholder": "パスワードを入力",
+			"passwordRequired": "パスワードは必須です",
+			"email": "メールアドレス",
+			"emailPlaceholder": "メールアドレスを入力",
+			"role": "役割",
+			"rolePlaceholder": "役割を選択",
+			"status": "ステータス"
+		},
+		"password": {
+			"title": "パスワードリセット",
+			"username": "ユーザー名",
+			"newPassword": "新しいパスワード",
+			"newPasswordPlaceholder": "新しいパスワードを入力",
+			"newPasswordRequired": "新しいパスワードは必須です",
+			"confirmPassword": "パスワード確認",
+			"confirmPasswordPlaceholder": "パスワードを再入力",
+			"confirmPasswordRequired": "パスワードを確認してください",
+			"passwordMismatch": "パスワードが一致しません"
+		},
+		"delete": {
+			"title": "ユーザー削除",
+			"confirm": "ユーザー「{username}」を削除しますか？"
 		}
 	},
 	"login": {

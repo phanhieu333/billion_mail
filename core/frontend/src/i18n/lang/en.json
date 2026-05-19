@@ -112,7 +112,58 @@
 			"sequences": "Sequences",
 			"leads": "Leads",
 			"enrichment": "Enrichment",
-			"videoOutreach": "Video Outreach"
+			"videoOutreach": "Video Outreach",
+			"users": "Users"
+		}
+	},
+	"users": {
+		"title": "User Management",
+		"addUser": "Add User",
+		"noUsers": "No users found",
+		"columns": {
+			"username": "Username",
+			"email": "Email",
+			"role": "Role",
+			"status": "Status",
+			"createTime": "Created At",
+			"actions": "Actions"
+		},
+		"status": {
+			"enabled": "Enabled",
+			"disabled": "Disabled"
+		},
+		"actions": {
+			"resetPassword": "Reset Password"
+		},
+		"form": {
+			"addTitle": "Add User",
+			"editTitle": "Edit User",
+			"username": "Username",
+			"usernamePlaceholder": "Enter username",
+			"usernameRequired": "Username is required",
+			"password": "Password",
+			"passwordPlaceholder": "Enter password",
+			"passwordRequired": "Password is required",
+			"email": "Email",
+			"emailPlaceholder": "Enter email address",
+			"role": "Role",
+			"rolePlaceholder": "Select role",
+			"status": "Status"
+		},
+		"password": {
+			"title": "Reset Password",
+			"username": "Username",
+			"newPassword": "New Password",
+			"newPasswordPlaceholder": "Enter new password",
+			"newPasswordRequired": "New password is required",
+			"confirmPassword": "Confirm Password",
+			"confirmPasswordPlaceholder": "Enter password again",
+			"confirmPasswordRequired": "Please confirm password",
+			"passwordMismatch": "Passwords do not match"
+		},
+		"delete": {
+			"title": "Delete User",
+			"confirm": "Are you sure to delete user \"{username}\"?"
 		}
 	},
 	"login": {

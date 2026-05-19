@@ -51,8 +51,6 @@ import { RouterLink } from 'vue-router'
 import { useMenuStore, useGlobalStore, useUserStore } from '@/store'
 import { menuList } from '@/router/router'
 
-const userAllowedMenuKeys = ['overview', 'market', 'template']
-
 const { t } = useI18n()
 
 const route = useRoute()
@@ -70,12 +68,10 @@ const activeMenuKey = computed(() => {
 
 // 路由菜单
 const routerMenus = computed(() => {
+	const allowedKeys = new Set(userStore.login.allowedMenus.map(item => item.key))
 	return menuStore.menuList.filter((route: any) => {
 		if (!route.meta || route.meta.hidden) return false
-		if (!userStore.isAdmin) {
-			return userAllowedMenuKeys.includes(String(route.meta.key))
-		}
-		return true
+		return allowedKeys.has(String(route.meta.key))
 	})
 })
 
@@ -125,6 +121,7 @@ const iconMap: Record<string, VNodeChild> = {
 	template: <i class="i-mdi-settings-outline"></i>,
 	logs: <i class="i-icon-park-outline:log"></i>,
 	'video-outreach': <i class="i-mdi-video-outline"></i>,
+	users: <i class="i-mdi-account-group-outline"></i>,
 	logout: <i class="i-mdi-logout"></i>,
 }
 
@@ -145,8 +142,11 @@ const handleUpdateMenu = (key: string) => {
 	}
 }
 
-onMounted(() => {
+onMounted(async () => {
 	menuStore.setMenuList(menuList)
+	if (userStore.isLogin && !userStore.hasLoadedPermissions) {
+		await userStore.fetchAllowedMenus()
+	}
 })
 </script>
 

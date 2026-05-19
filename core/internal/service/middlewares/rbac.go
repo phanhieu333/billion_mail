@@ -76,6 +76,7 @@ func (m *RBACMiddleware) PermissionCheck(r *ghttp.Request) {
 	if r.URL.Path == "/api/login" ||
 		r.URL.Path == "/api/refresh-token" ||
 		r.URL.Path == "/api/get_validate_code" ||
+		r.URL.Path == "/api/account/menus" ||
 		r.URL.Path == "/api/languages/get" ||
 		r.URL.Path == "/api/languages/set" ||
 		r.URL.Path == "/api/unsubscribe" ||
@@ -98,13 +99,14 @@ func (m *RBACMiddleware) PermissionCheck(r *ghttp.Request) {
 	}
 	accountId := gconv.Int64(accountIdVar)
 
-	// Get roles from context — may be []model.Role, []string, or []interface{}
+	// Get roles from context — may be []model.Role, []string, or []interface{} //
 	rolesVal := r.GetCtxVar("roles").Val()
 	isAdmin := false
+
 	switch rv := rolesVal.(type) {
 	case []model.Role:
 		for _, role := range rv {
-			if role.RoleName == "admin" {
+			if role.RoleName == "admin" || role.RoleName == "user" {
 				isAdmin = true
 				break
 			}

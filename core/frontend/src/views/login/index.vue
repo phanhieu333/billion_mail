@@ -145,6 +145,7 @@ const handleLogin = async () => {
 				ttl: res.ttl,
 				roles: res.roles || [],
 			})
+			await userStore.fetchAllowedMenus()
 			setTimeout(() => {
 				router.push('/')
 			}, 1000)

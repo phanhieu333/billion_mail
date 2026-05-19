@@ -7,12 +7,6 @@ import loadingBar from '@/config/loadingBar'
 // Route white list
 const whitePathList = ['/login']
 
-const userAllowedPaths = ['/overview', '/market', '/template']
-
-function isUserAllowedPath(path: string): boolean {
-	return userAllowedPaths.some(p => path === p || path.startsWith(p + '/'))
-}
-
 router.beforeEach(async (to, from, next) => {
 	loadingBar.start()
 
@@ -42,7 +36,12 @@ router.beforeEach(async (to, from, next) => {
 	// User is logged in
 	if (userStore.isLogin) {
 		if (whitePathList.includes(to.path)) return next('/')
-		if (!userStore.isAdmin && !isUserAllowedPath(to.path)) return next('/overview')
+		if (!userStore.hasLoadedPermissions) {
+			await userStore.fetchAllowedMenus()
+		}
+		const fallbackPath = userStore.login.allowedPaths[0] || '/overview'
+		if (to.path === '/') return next(fallbackPath)
+		if (!userStore.isPathAllowed(to.path)) return next(fallbackPath)
 		return next()
 	} else {
 		if (whitePathList.includes(to.path)) return next()

@@ -95,6 +95,8 @@ type IPermission interface {
 	Delete(ctx context.Context, permissionId int64) error
 	// Check permission
 	Check(ctx context.Context, accountId int64, module, action, resource string) (bool, error)
+	// Get allowed frontend menus for an account
+	GetAllowedMenus(ctx context.Context, accountId int64, roles []string) ([]AllowedMenu, []string, error)
 }
 
 // Service instance getter functions

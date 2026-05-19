@@ -173,14 +173,27 @@ func init() {
 			"role_id":    adminRoleId,
 		})
 
+		if err = rbac.EnsureDefaultMenuPermissions(context.Background()); err != nil {
+			g.Log().Error(context.Background(), "Failed to create default menu permissions:", err)
+		}
+
 		// Create "user" role if it doesn't exist (limited access: overview, email marketing, send API)
+		userRoleId := int64(0)
 		userRoleIdVal, err := g.DB().Model("role").Where("role_name = ?", "user").Value("role_id")
 		if err != nil {
 			g.Log().Error(context.Background(), "Failed to check user role:", err)
 		} else if userRoleIdVal == nil {
-			_, err = rbac.Role().Create(context.Background(), "user", "Regular user with limited access to overview, email marketing and send API", 1)
+			userRoleId, err = rbac.Role().Create(context.Background(), "user", "Regular user with limited access to overview, email marketing and send API", 1)
 			if err != nil {
 				g.Log().Error(context.Background(), "Failed to create user role:", err)
+			}
+		} else {
+			userRoleId = userRoleIdVal.Int64()
+		}
+
+		if userRoleId > 0 {
+			if err = rbac.BindDefaultUserMenuPermissions(context.Background(), userRoleId); err != nil {
+				g.Log().Error(context.Background(), "Failed to bind default user menu permissions:", err)
 			}
 		}
 

@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"time"
@@ -211,9 +212,15 @@ func (fw *FileWatcher) executeScript(ctx context.Context) {
 		return
 	}
 
-	// Create command
-	cmd := exec.Command("/bin/bash", fw.scriptPath)
-	cmd.Env = os.Environ()
+	// Create command //
+	var cmd *exec.Cmd
+
+	if runtime.GOOS == "windows" {
+		cmd = exec.Command("bash", fw.scriptPath) // Git Bash on PATH
+		// or: exec.Command(`C:\Program Files\Git\bin\bash.exe`, fw.scriptPath)
+	} else {
+		cmd = exec.Command("/bin/bash", fw.scriptPath)
+	}
 
 	// Get standard output and error output
 	stdout, err := cmd.StdoutPipe()

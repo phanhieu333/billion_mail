@@ -42,3 +42,18 @@ export const logout = () => {
 export const getValidateCode = () => {
 	return instance.get('/get_validate_code')
 }
+
+export interface AllowedMenuItem {
+	key: string
+	path: string
+	titleKey: string
+}
+
+export interface AccountMenusResponse {
+	menus: AllowedMenuItem[]
+	paths: string[]
+}
+
+export const getAccountMenus = (): Promise<AccountMenusResponse> => {
+	return instance.get('/account/menus') as unknown as Promise<AccountMenusResponse>
+}

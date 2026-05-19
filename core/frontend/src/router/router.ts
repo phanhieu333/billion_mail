@@ -18,6 +18,7 @@ const routesReflectList = [
 	'Settings',
 	'Automation',
 	'Video Outreach',
+	'Users',
 ]
 
 // Import routes from modules
