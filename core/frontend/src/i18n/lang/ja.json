@@ -303,7 +303,9 @@
 				"detail": "表示",
 				"export": "エクスポート",
 				"send": "送信",
-				"pause": "一時停止"
+				"pause": "一時停止",
+				"analytics": "分析",
+				"tracking": "トラッキング"
 			},
 			"columns": {
 				"time": "時間",
@@ -1095,6 +1097,25 @@
 			"pausing": "タスクを一時停止中... お待ちください",
 			"resuming": "タスクを再開中... お待ちください",
 			"sendingTest": "テストメールを送信中... お待ちください"
+		},
+		"tracking": {
+			"title": "メールトラッキング",
+			"searchPlaceholder": "メールアドレスで検索",
+			"noData": "トラッキングデータなし",
+			"yes": "はい",
+			"no": "いいえ",
+			"statusAll": "すべて",
+			"statusOpened": "開封済み",
+			"statusClicked": "クリック済み",
+			"statusUnopened": "未開封",
+			"columns": {
+				"recipient": "受信者",
+				"sentTime": "送信時間",
+				"opened": "開封",
+				"openTime": "初回開封時間",
+				"clicked": "クリック",
+				"clickTime": "初回クリック時間"
+			}
 		}
 	},
 	"mailbox": {

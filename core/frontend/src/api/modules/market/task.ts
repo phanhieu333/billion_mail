@@ -132,3 +132,13 @@ export function getMailProviderLogs(params: {
 }) {
 	return instance.get('/batch_mail/tracking/logs', { params })
 }
+
+export function getTaskRecipientTracking(params: {
+	task_id: number
+	status?: string
+	recipient?: string
+	page?: number
+	page_size?: number
+}) {
+	return instance.get('/batch_mail/tracking/recipients', { params })
+}

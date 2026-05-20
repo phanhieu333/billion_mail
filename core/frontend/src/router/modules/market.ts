@@ -44,6 +44,12 @@ const route: RouteRecordRaw = {
 			meta: { title: 'Analytics', hidden: true },
 			component: () => import('@/views/market/task/analytics.vue'),
 		},
+		{
+			path: 'task/tracking/:id',
+			name: 'MarketTaskTracking',
+			meta: { title: 'Tracking', hidden: true },
+			component: () => import('@/views/market/task/tracking.vue'),
+		},
 	],
 }
 

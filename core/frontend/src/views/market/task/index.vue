@@ -231,6 +231,14 @@ const columns = ref<DataTableColumns<Task>>([
 					}}>
 					{t('market.task.actions.analytics')}
 				</NButton>
+				<NButton
+					type="primary"
+					text={true}
+					onClick={() => {
+						handleGoTracking(row)
+					}}>
+					{t('market.task.actions.tracking')}
+				</NButton>
 				{row.task_process === 2 && (
 					<NButton
 						type="primary"
@@ -272,6 +280,11 @@ const handleAdd = () => {
 // 前往分析
 const handleGoAnalytics = (row: Task) => {
 	router.push(`/market/task/analytics/${row.id}`)
+}
+
+// 前往追踪
+const handleGoTracking = (row: Task) => {
+	router.push(`/market/task/tracking/${row.id}`)
 }
 
 // 复制任务

@@ -315,7 +315,8 @@
 				"export": "导出",
 				"send": "发送",
 				"pause": "暂停",
-				"analytics": "分析"
+				"analytics": "分析",
+				"tracking": "追踪"
 			},
 			"columns": {
 				"time": "时间",
@@ -428,6 +429,25 @@
 				"pausing": "正在暂停任务，请稍候...",
 				"resuming": "正在恢复任务，请稍候...",
 				"sendingTest": "正在发送测试邮件，请稍候..."
+			},
+			"tracking": {
+				"title": "邮件追踪",
+				"searchPlaceholder": "搜索邮箱地址",
+				"noData": "暂无追踪数据",
+				"yes": "是",
+				"no": "否",
+				"statusAll": "全部",
+				"statusOpened": "已打开",
+				"statusClicked": "已点击",
+				"statusUnopened": "未打开",
+				"columns": {
+					"recipient": "收件人",
+					"sentTime": "发送时间",
+					"opened": "已打开",
+					"openTime": "首次打开时间",
+					"clicked": "已点击",
+					"clickTime": "首次点击时间"
+				}
 			}
 		},
 		"template": {

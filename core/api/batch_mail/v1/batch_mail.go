@@ -285,3 +285,34 @@ type UpdateTaskInfoReq struct {
 type UpdateTaskInfoRes struct {
 	api_v1.StandardRes
 }
+
+// GetTaskRecipientTrackingReq Request for per-recipient open/click tracking
+type GetTaskRecipientTrackingReq struct {
+	g.Meta        `path:"/batch_mail/tracking/recipients" method:"get" tags:"EmailTracking" summary:"Get per-recipient open/click tracking status"`
+	Authorization string `json:"authorization" dc:"Authorization" in:"header"`
+	TaskId        int    `json:"task_id" v:"required" dc:"Task ID"`
+	Status        string `json:"status" dc:"Filter: all, opened, clicked, unopened" default:"all"`
+	Recipient     string `json:"recipient" dc:"Search by recipient email"`
+	Page          int    `json:"page" dc:"Page number" default:"1"`
+	PageSize      int    `json:"page_size" dc:"Items per page" default:"20"`
+}
+
+type RecipientTrackingItem struct {
+	Recipient      string `json:"recipient" dc:"Recipient email"`
+	MessageId      string `json:"message_id" dc:"Message ID"`
+	SentTime       int64  `json:"sent_time" dc:"Sent time (unix)"`
+	IsOpened       bool   `json:"is_opened" dc:"Whether email was opened"`
+	FirstOpenTime  int64  `json:"first_open_time" dc:"First open time (millis)"`
+	OpenCount      int    `json:"open_count" dc:"Total open count"`
+	IsClicked      bool   `json:"is_clicked" dc:"Whether any link was clicked"`
+	FirstClickTime int64  `json:"first_click_time" dc:"First click time (millis)"`
+	ClickCount     int    `json:"click_count" dc:"Total click count"`
+}
+
+type GetTaskRecipientTrackingRes struct {
+	api_v1.StandardRes
+	Data struct {
+		Total int                      `json:"total" dc:"Total records"`
+		List  []*RecipientTrackingItem `json:"list" dc:"Recipient tracking list"`
+	} `json:"data" dc:"Data"`
+}

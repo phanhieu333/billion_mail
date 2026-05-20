@@ -313,7 +313,8 @@
 				"export": "Export",
 				"send": "Send",
 				"pause": "Pause",
-				"analytics": "Analytics"
+				"analytics": "Analytics",
+				"tracking": "Tracking"
 			},
 			"columns": {
 				"time": "Time",
@@ -426,6 +427,25 @@
 				"pausing": "Pausing task, please wait...",
 				"resuming": "Resuming task, please wait...",
 				"sendingTest": "Sending test email, please wait..."
+			},
+			"tracking": {
+				"title": "Email Tracking",
+				"searchPlaceholder": "Search by email",
+				"noData": "No tracking data",
+				"yes": "Yes",
+				"no": "No",
+				"statusAll": "All",
+				"statusOpened": "Opened",
+				"statusClicked": "Clicked",
+				"statusUnopened": "Unopened",
+				"columns": {
+					"recipient": "Recipient",
+					"sentTime": "Sent Time",
+					"opened": "Opened",
+					"openTime": "First Open Time",
+					"clicked": "Clicked",
+					"clickTime": "First Click Time"
+				}
 			}
 		},
 		"template": {
