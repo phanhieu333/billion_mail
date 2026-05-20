@@ -1663,6 +1663,28 @@
 				}
 			}
 		},
+		"actions": {
+			"tracking": "Tracking"
+		},
+		"tracking": {
+			"title": "Email Tracking",
+			"searchPlaceholder": "Search by email",
+			"noData": "No tracking data",
+			"yes": "Yes",
+			"no": "No",
+			"statusAll": "All",
+			"statusOpened": "Opened",
+			"statusClicked": "Clicked",
+			"statusUnopened": "Unopened",
+			"columns": {
+				"recipient": "Recipient",
+				"sentTime": "Sent Time",
+				"opened": "Opened",
+				"openTime": "First Open Time",
+				"clicked": "Clicked",
+				"clickTime": "First Click Time"
+			}
+		},
 		"loading": {
 			"creating": "Creating, please wait...",
 			"updating": "Updating, please wait...",

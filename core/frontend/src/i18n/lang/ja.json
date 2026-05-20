@@ -1557,6 +1557,28 @@
 				}
 			}
 		},
+		"actions": {
+			"tracking": "トラッキング"
+		},
+		"tracking": {
+			"title": "メールトラッキング",
+			"searchPlaceholder": "メールアドレスで検索",
+			"noData": "トラッキングデータなし",
+			"yes": "はい",
+			"no": "いいえ",
+			"statusAll": "すべて",
+			"statusOpened": "開封済み",
+			"statusClicked": "クリック済み",
+			"statusUnopened": "未開封",
+			"columns": {
+				"recipient": "受信者",
+				"sentTime": "送信時間",
+				"opened": "開封",
+				"openTime": "初回開封時間",
+				"clicked": "クリック",
+				"clickTime": "初回クリック時間"
+			}
+		},
 		"loading": {
 			"creating": "Creating, please wait...",
 			"updating": "Updating, please wait...",

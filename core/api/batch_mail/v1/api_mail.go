@@ -171,3 +171,34 @@ type ApiMailBatchSendReq struct {
 type ApiMailBatchSendRes struct {
 	api_v1.StandardRes
 }
+
+// GetApiRecipientTrackingReq Request for per-recipient open/click tracking for API sends
+type GetApiRecipientTrackingReq struct {
+	g.Meta        `path:"/batch_mail/api/tracking/recipients" method:"get" tags:"ApiMail" summary:"Get per-recipient open/click tracking for API sends"`
+	Authorization string `json:"authorization" dc:"Authorization" in:"header"`
+	ApiId         int    `json:"api_id" v:"required" dc:"API Template ID"`
+	Status        string `json:"status" dc:"Filter: all, opened, clicked, unopened" default:"all"`
+	Recipient     string `json:"recipient" dc:"Search by recipient email"`
+	Page          int    `json:"page" dc:"Page number" default:"1"`
+	PageSize      int    `json:"page_size" dc:"Items per page" default:"20"`
+}
+
+type ApiRecipientTrackingItem struct {
+	Recipient      string `json:"recipient" dc:"Recipient email"`
+	MessageId      string `json:"message_id" dc:"Message ID"`
+	SentTime       int64  `json:"sent_time" dc:"Sent time (unix)"`
+	IsOpened       bool   `json:"is_opened" dc:"Whether email was opened"`
+	FirstOpenTime  int64  `json:"first_open_time" dc:"First open time (millis)"`
+	OpenCount      int    `json:"open_count" dc:"Total open count"`
+	IsClicked      bool   `json:"is_clicked" dc:"Whether any link was clicked"`
+	FirstClickTime int64  `json:"first_click_time" dc:"First click time (millis)"`
+	ClickCount     int    `json:"click_count" dc:"Total click count"`
+}
+
+type GetApiRecipientTrackingRes struct {
+	api_v1.StandardRes
+	Data struct {
+		Total int                         `json:"total" dc:"Total records"`
+		List  []*ApiRecipientTrackingItem `json:"list" dc:"Recipient tracking list"`
+	} `json:"data" dc:"Data"`
+}

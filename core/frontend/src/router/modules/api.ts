@@ -11,6 +11,12 @@ const route: RouteRecordRaw = {
 			name: 'Api',
 			component: () => import('@/views/api/index.vue'),
 		},
+		{
+			path: '/send/tracking/:id',
+			name: 'ApiTracking',
+			meta: { title: 'Tracking', hidden: true },
+			component: () => import('@/views/api/tracking.vue'),
+		},
 	],
 }
 

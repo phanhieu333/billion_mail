@@ -1648,6 +1648,28 @@
 				"add": "新建API"
 			}
 		},
+		"actions": {
+			"tracking": "追踪"
+		},
+		"tracking": {
+			"title": "邮件追踪",
+			"searchPlaceholder": "搜索邮箱地址",
+			"noData": "暂无追踪数据",
+			"yes": "是",
+			"no": "否",
+			"statusAll": "全部",
+			"statusOpened": "已打开",
+			"statusClicked": "已点击",
+			"statusUnopened": "未打开",
+			"columns": {
+				"recipient": "收件人",
+				"sentTime": "发送时间",
+				"opened": "已打开",
+				"openTime": "首次打开时间",
+				"clicked": "已点击",
+				"clickTime": "首次点击时间"
+			}
+		},
 		"loading": {
 			"creating": "正在创建，请稍候...",
 			"updating": "正在编辑，请稍候...",

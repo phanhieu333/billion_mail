@@ -36,4 +36,5 @@ type IBatchMailV1 interface {
 	GetUserGroups(ctx context.Context, req *v1.GetUserGroupsReq) (res *v1.GetUserGroupsRes, err error)
 	UnsubscribeNew(ctx context.Context, req *v1.UnsubscribeNewReq) (res *v1.UnsubscribeNewRes, err error)
 	GetTaskRecipientTracking(ctx context.Context, req *v1.GetTaskRecipientTrackingReq) (res *v1.GetTaskRecipientTrackingRes, err error)
+	GetApiRecipientTracking(ctx context.Context, req *v1.GetApiRecipientTrackingReq) (res *v1.GetApiRecipientTrackingRes, err error)
 }

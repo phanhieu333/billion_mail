@@ -151,9 +151,17 @@ const columns = ref<DataTableColumns<Api>>([
 		title: t('common.columns.actions'),
 		key: 'actions',
 		align: 'right',
-		width: 160,
+		width: 220,
 		render: row => (
 			<NFlex inline={true}>
+				<NButton
+					type="primary"
+					text={true}
+					onClick={() => {
+						handleTracking(row)
+					}}>
+					{t('api.actions.tracking')}
+				</NButton>
 				<NButton
 					type="primary"
 					text={true}
@@ -204,6 +212,12 @@ const { tableParams, tableProps, pageProps, fetchTable } = useDataTable<Api, Api
 		}
 	},
 })
+
+const router = useRouter()
+
+const handleTracking = (row: Api) => {
+	router.push(`/send/tracking/${row.id}`)
+}
 
 const handleRefreshData = async () => {
 	overviewRef.value?.getStats()

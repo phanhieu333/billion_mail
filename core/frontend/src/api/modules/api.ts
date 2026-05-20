@@ -67,3 +67,13 @@ export const testApi = (key: string, params: { recipient: string }) => {
 		},
 	})
 }
+
+export const getApiRecipientTracking = (params: {
+	api_id: number
+	status?: string
+	recipient?: string
+	page?: number
+	page_size?: number
+}) => {
+	return instance.get('/batch_mail/api/tracking/recipients', { params })
+}

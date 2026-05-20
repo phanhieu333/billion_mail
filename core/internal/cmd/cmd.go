@@ -183,6 +183,10 @@ var (
 							return
 						}
 
+						if strings.HasPrefix(r.URL.Path, "/pmta/") {
+							return
+						}
+
 						if r.IsFileRequest() {
 							return
 						}
