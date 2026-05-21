@@ -33,9 +33,11 @@
 </template>
 
 <script lang="ts" setup>
-import { FormRules } from 'naive-ui'
+import { FormRules, SelectOption } from 'naive-ui'
 import { useModal } from '@/hooks/modal/useModal'
 import { createAccount, updateAccount } from '@/api/modules/account'
+import { getAllRoles } from '@/api/modules/users/rbac'
+import { lowerFirst } from 'lodash-es'
 
 const { t } = useI18n()
 
@@ -46,7 +48,12 @@ const title = computed(() => {
 	return isEdit.value ? t('users.form.editTitle') : t('users.form.addTitle')
 })
 
-const roleOptions = [{ label: 'User', value: 2 }]
+interface RoleInfoItem {
+	id: number
+	name: string
+}
+
+const roleOptions = ref<SelectOption[]>([])
 
 const form = reactive({
 	accountId: 0,
@@ -90,8 +97,8 @@ const [Modal, modalApi] = useModal({
 				form.accountId = state.row.id
 				form.username = state.row.username
 				form.email = state.row.email || ''
-				form.status = state.row.status
-				form.roleIds = []
+				form.status = state.row.status || 1
+				form.roleIds = state.row.roleIds || []
 			}
 		} else {
 			resetForm()
@@ -119,5 +126,19 @@ const [Modal, modalApi] = useModal({
 		const state = modalApi.getState<{ refresh: Function }>()
 		state.refresh()
 	},
+})
+const capitalizeFirstLetter = (str: string) => {
+	return str.charAt(0).toUpperCase() + str.slice(1)
+}
+
+onMounted(async () => {
+	const res = await getAllRoles({
+		page: 1,
+		pageSize: 100,
+	})
+	roleOptions.value = (res.list || []).map((item: RoleInfoItem) => {
+		const name = capitalizeFirstLetter(item.name)
+		return { label: name, value: item.id }
+	})
 })
 </script>

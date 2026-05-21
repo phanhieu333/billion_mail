@@ -1,5 +1,11 @@
 package v1
 
+import (
+	"billionmail-core/utility/types/api_v1"
+
+	"github.com/gogf/gf/v2/frame/g"
+)
+
 // RoleInfoItem defines the role information structure
 type RoleInfoItem struct {
 	Id          int64  `json:"id" dc:"Role ID"`
@@ -9,25 +15,26 @@ type RoleInfoItem struct {
 	CreateTime  int64  `json:"create_time" dc:"Creation time"`
 }
 
-//// RoleListReq defines the request for getting role list
-//type RoleListReq struct {
-//	g.Meta        `path:"/role/list" method:"get" tags:"RBAC" summary:"Get role list" sm:"Get role list" in:"query"`
-//	Authorization string `json:"authorization" dc:"Authorization" in:"header"`
-//	Page          int    `p:"page" d:"1" v:"min:1#Page number must be greater than 0" dc:"Page number"`
-//	PageSize      int    `p:"pageSize" d:"10" v:"min:1#Items per page must be greater than 0" dc:"Items per page"`
-//	Name          string `p:"name" dc:"Role name filter"`
-//	Status        int    `p:"status" dc:"Status filter"`
-//}
-//
-//// RoleListRes defines the response for getting role list
-//type RoleListRes struct {
-//	api_v1.StandardRes
-//	Data struct {
-//		List  []RoleInfoItem `json:"list" dc:"Role list"`
-//		Total int            `json:"total" dc:"Total count"`
-//		Page  int            `json:"page" dc:"Current page number"`
-//	} `json:"data"`
-//}
+// RoleListReq defines the request for getting role list //
+type RoleListReq struct {
+	g.Meta        `path:"/role/list" method:"get" tags:"RBAC" summary:"Get role list" sm:"Get role list" in:"query"`
+	Authorization string `json:"authorization" dc:"Authorization" in:"header"`
+	Page          int    `p:"page" d:"1" v:"min:1#Page number must be greater than 0" dc:"Page number"`
+	PageSize      int    `p:"pageSize" d:"10" v:"min:1#Items per page must be greater than 0" dc:"Items per page"`
+	Name          string `p:"name" dc:"Role name filter"`
+	Status        int    `p:"status" dc:"Status filter"`
+}
+
+// RoleListRes defines the response for getting role list
+type RoleListRes struct {
+	api_v1.StandardRes
+	Data struct {
+		List  []RoleInfoItem `json:"list" dc:"Role list"`
+		Total int            `json:"total" dc:"Total count"`
+		Page  int            `json:"page" dc:"Current page number"`
+	} `json:"data"`
+}
+
 //
 //// RoleDetailReq defines the request for getting role details
 //type RoleDetailReq struct {
