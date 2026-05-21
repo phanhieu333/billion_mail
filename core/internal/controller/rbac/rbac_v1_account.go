@@ -26,8 +26,10 @@ func (c *ControllerV1) AccountList(ctx context.Context, req *v1.AccountListReq) 
 	for _, acc := range accounts {
 		roles, _ := service.Account().GetAccountRoles(ctx, acc.AccountId)
 		roleNames := make([]string, 0, len(roles))
+		roleIds := make([]int64, 0, len(roles))
 		for _, r := range roles {
 			roleNames = append(roleNames, r.RoleName)
+			roleIds = append(roleIds, r.RoleId)
 		}
 		list = append(list, v1.AccountInfoItem{
 			Id:         acc.AccountId,
@@ -37,6 +39,7 @@ func (c *ControllerV1) AccountList(ctx context.Context, req *v1.AccountListReq) 
 			Language:   acc.Language,
 			CreateTime: acc.CreateTime,
 			Roles:      roleNames,
+			RoleIds:    roleIds,
 		})
 	}
 
@@ -261,3 +264,36 @@ func getCurrentRoleNames(ctx context.Context) []string {
 		return gconv.Strings(roles)
 	}
 }
+
+// func (c *ControllerV1) GetAllPermissions(ctx context.Context, req *v1.PermissionListReq) (res *v1.PermissionListRes, err error) {
+// 	res = &v1.PermissionListRes{}
+
+// 	permissions, err := service.Permission().GetAll(ctx)
+// 	list := make([]v1.PermissionInfoItem, 0, len(permissions))
+// 	for _, perm := range permissions {
+// 		list = append(list, v1.PermissionInfoItem{
+// 			Id:          perm.PermissionId,
+// 			Name:        perm.PermissionName,
+// 			Description: perm.Description,
+// 			Module:      perm.Module,
+// 			Action:      perm.Action,
+// 			Resource:    perm.Resource,
+// 			Status:      perm.Status,
+// 			CreateTime:  perm.CreateTime,
+// 			UpdateTime:  perm.UpdateTime,
+// 		})
+// 	}
+// 	if err != nil {
+// 		res.SetError(gerror.New("Failed to get all permissions"))
+// 		return
+// 	}
+
+// 	res.Success = true
+// 	res.Code = 200
+// 	res.Msg = "OK"
+// 	res.Data.List = list
+// 	res.Data.Total = len(permissions)
+// 	res.Data.Page = req.Page
+// 	return
+
+// }

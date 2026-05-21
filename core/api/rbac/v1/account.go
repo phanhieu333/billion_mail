@@ -15,6 +15,7 @@ type AccountInfoItem struct {
 	Language   string   `json:"language" dc:"Language setting"`
 	CreateTime int64    `json:"create_time" dc:"Creation time"`
 	Roles      []string `json:"roles" dc:"Role names"`
+	RoleIds    []int64  `json:"roleIds" dc:"Role IDs"`
 }
 
 // AccountListReq defines the request for getting account list
