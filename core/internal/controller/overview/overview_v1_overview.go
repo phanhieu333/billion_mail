@@ -3,6 +3,7 @@ package overview
 import (
 	"billionmail-core/internal/service/maillog_stat"
 	"billionmail-core/internal/service/public"
+	"billionmail-core/internal/service/rbac"
 	"context"
 	"fmt"
 	"time"
@@ -24,8 +25,10 @@ func (c *ControllerV1) Overview(ctx context.Context, req *v1.OverviewReq) (res *
 		return
 	}
 
+	filterAccountId := rbac.GetFilterAccountId(ctx)
+
 	overview := maillog_stat.NewOverview()
-	overviewMap := overview.Overview(req.CampaignId, req.Domain, req.StartTime, req.EndTime)
+	overviewMap := overview.Overview(req.CampaignId, req.Domain, req.StartTime, req.EndTime, filterAccountId)
 
 	err = gconv.Struct(overviewMap, &res.Data)
 

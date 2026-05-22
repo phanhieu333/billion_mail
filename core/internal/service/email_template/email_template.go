@@ -2,6 +2,7 @@ package email_template
 
 import (
 	"billionmail-core/api/email_template/v1"
+	"billionmail-core/internal/service/rbac"
 	"context"
 	"github.com/gogf/gf/v2/frame/g"
 	"time"
@@ -19,6 +20,7 @@ func CheckTemplateNameExists(ctx context.Context, name string) (bool, error) {
 // CreateTemplate
 func CreateTemplate(ctx context.Context, name string, addType int, content, render, chat_id string) (int, error) {
 	now := time.Now().Unix()
+	accountId := rbac.GetCurrentAccountId(ctx)
 	result, err := g.DB().Model("email_templates").
 		Ctx(ctx).
 		Insert(g.Map{
@@ -29,6 +31,7 @@ func CreateTemplate(ctx context.Context, name string, addType int, content, rend
 			"create_time": now,
 			"update_time": now,
 			"chat_id":     chat_id,
+			"account_id":  accountId,
 		})
 	if err != nil {
 		return 0, err
@@ -80,7 +83,7 @@ func UpdateTemplate(ctx context.Context, id int, name, content, render string) e
 }
 
 // GetTemplatesWithPage
-func GetTemplatesWithPage(ctx context.Context, page, pageSize int, keyword string, addType int) (total int, list []*v1.EmailTemplate, err error) {
+func GetTemplatesWithPage(ctx context.Context, page, pageSize int, keyword string, addType int, accountId int64) (total int, list []*v1.EmailTemplate, err error) {
 	if page <= 0 {
 		page = 1
 	}
@@ -98,13 +101,15 @@ func GetTemplatesWithPage(ctx context.Context, page, pageSize int, keyword strin
 	if addType != -1 {
 		model = model.Where("add_type", addType)
 	}
+	if accountId > 0 {
+		model = model.Where("account_id", accountId)
+	}
 
 	// Get total
 	total, err = model.Count()
 	if err != nil {
 		return 0, nil, err
 	}
-	//selectFields := "id, temp_name, add_type, create_time, update_time"
 
 	// Pagination query
 	list = make([]*v1.EmailTemplate, 0)
@@ -125,14 +130,17 @@ func GetTemplatesByID(ctx context.Context, id int) (*v1.EmailTemplate, error) {
 }
 
 // GetTemplatesAll  id name
-func GetTemplatesAll(ctx context.Context) ([]*v1.EmailTemplate, error) {
+func GetTemplatesAll(ctx context.Context, accountId int64) ([]*v1.EmailTemplate, error) {
 	var templates []*v1.EmailTemplate
-	//selectFields := "id, temp_name"
 
-	err := g.DB().Model("email_templates").
-		Ctx(ctx).
-		//Fields(selectFields).
-		Order("create_time DESC").
+	model := g.DB().Model("email_templates").
+		Ctx(ctx)
+
+	if accountId > 0 {
+		model = model.Where("account_id", accountId)
+	}
+
+	err := model.Order("create_time DESC").
 		Scan(&templates)
 	return templates, err
 }

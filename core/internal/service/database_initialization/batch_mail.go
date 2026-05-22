@@ -201,6 +201,8 @@ func init() {
 			`CREATE INDEX IF NOT EXISTS idx_recipient_info_message_id ON recipient_info(message_id)`,
 			`CREATE INDEX IF NOT EXISTS idx_recipient_info_task_sent ON recipient_info(task_id, is_sent)`,
 			`CREATE INDEX IF NOT EXISTS idx_email_tasks_task_process ON email_tasks(task_process)`,
+			`CREATE INDEX IF NOT EXISTS idx_email_tasks_account_id ON email_tasks(account_id)`,
+			`CREATE INDEX IF NOT EXISTS idx_email_templates_account_id ON email_templates(account_id)`,
 			`CREATE INDEX IF NOT EXISTS idx_bm_tags_group_id ON bm_tags(group_id)`,
 			`CREATE INDEX IF NOT EXISTS idx_bm_contact_tags_contact_id ON bm_contact_tags(contact_id)`,
 			`CREATE INDEX IF NOT EXISTS idx_bm_contact_tags_tag_id ON bm_contact_tags(tag_id)`,
@@ -247,6 +249,7 @@ func init() {
 
 		//email_templates
 		_ = AddColumnIfNotExists("email_templates", "chat_id", "VARCHAR(255)", "''", false)
+		_ = AddColumnIfNotExists("email_templates", "account_id", "INTEGER", "0", true)
 
 		// email_tasks
 		_ = AddColumnIfNotExists("email_tasks", "sends_count", "INTEGER", "0", true)
@@ -257,6 +260,7 @@ func init() {
 		_ = AddColumnIfNotExists("email_tasks", "group_id", "INTEGER", "0", true)
 		_ = AddColumnIfNotExists("email_tasks", "tag_ids", "TEXT", "''", false)
 		_ = AddColumnIfNotExists("email_tasks", "tag_logic", "VARCHAR(10)", "'AND'", false)
+		_ = AddColumnIfNotExists("email_tasks", "account_id", "INTEGER", "0", true)
 
 		//api_templates
 		_ = AddColumnIfNotExists("api_templates", "group_id", "INTEGER", "0", true)

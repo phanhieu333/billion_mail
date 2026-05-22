@@ -4,6 +4,7 @@ import (
 	"billionmail-core/internal/service/batch_mail"
 	"billionmail-core/internal/service/maillog_stat"
 	"billionmail-core/internal/service/public"
+	"billionmail-core/internal/service/rbac"
 	"context"
 	"fmt"
 	"github.com/gogf/gf/v2/util/gconv"
@@ -29,9 +30,16 @@ func (c *ControllerV1) TaskStatChart(ctx context.Context, req *v1.TaskStatChartR
 		return
 	}
 
+	filterAccountId := rbac.GetFilterAccountId(ctx)
+	if filterAccountId > 0 && int64(taskInfo.AccountId) != filterAccountId {
+		res.Code = 403
+		res.SetError(gerror.New(public.LangCtx(ctx, "You do not have permission to view this task")))
+		return
+	}
+
 	// reuse the maillog_stat service to get the overview
 	overview := maillog_stat.NewOverview()
-	overviewMap := overview.Overview(req.TaskId, req.Domain, req.StartTime, req.EndTime)
+	overviewMap := overview.Overview(req.TaskId, req.Domain, req.StartTime, req.EndTime, filterAccountId)
 
 	err = gconv.Struct(overviewMap, &res.Data)
 

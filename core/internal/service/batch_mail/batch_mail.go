@@ -1,10 +1,11 @@
 package batch_mail
 
 import (
-	"billionmail-core/api/batch_mail/v1"
+	v1 "billionmail-core/api/batch_mail/v1"
 	"billionmail-core/internal/model/entity"
 	"billionmail-core/internal/service/maillog_stat"
 	"billionmail-core/internal/service/public"
+	"billionmail-core/internal/service/rbac"
 	"billionmail-core/internal/service/warmup"
 	"context"
 	"fmt"
@@ -47,7 +48,7 @@ type CreateTaskArgs struct {
 // ============= task related operations =============
 
 // GetTasksWithPage get task list (pagination)
-func GetTasksWithPage(ctx context.Context, page, pageSize int, keyword string, status int) (total int, list []*v1.EmailTask, err error) {
+func GetTasksWithPage(ctx context.Context, page, pageSize int, keyword string, status int, accountId int64) (total int, list []*v1.EmailTask, err error) {
 	// default pagination parameters
 	if page <= 0 {
 		page = 1
@@ -57,6 +58,10 @@ func GetTasksWithPage(ctx context.Context, page, pageSize int, keyword string, s
 	}
 
 	model := g.DB().Model("email_tasks").Safe()
+
+	if accountId > 0 {
+		model = model.Where("account_id", accountId)
+	}
 
 	// add query conditions
 	if keyword != "" {
@@ -130,6 +135,8 @@ func CreateTask(ctx context.Context, args CreateTaskArgs) (int, error) {
 		tagIdsJson = gconv.String(args.TagIds)
 	}
 
+	accountId := rbac.GetCurrentAccountId(ctx)
+
 	result, err := g.DB().Model("email_tasks").Insert(g.Map{
 		"task_name":       taskName,
 		"addresser":       args.Addresser,
@@ -142,18 +149,18 @@ func CreateTask(ctx context.Context, args CreateTaskArgs) (int, error) {
 		"is_record":       args.IsRecord,
 		"unsubscribe":     args.Unsubscribe,
 		"threads":         args.Threads,
-		//"etypes":          args.Etypes,
-		"track_open":  args.TrackOpen,
-		"track_click": args.TrackClick,
-		"start_time":  args.StartTime,
-		"create_time": now,
-		"update_time": now,
-		"active":      1,
-		"remark":      args.Remark,
-		"add_type":    args.AddType,
-		"group_id":    args.GroupId,
-		"tag_ids":     tagIdsJson,
-		"tag_logic":   args.TagLogic,
+		"track_open":      args.TrackOpen,
+		"track_click":     args.TrackClick,
+		"start_time":      args.StartTime,
+		"create_time":     now,
+		"update_time":     now,
+		"active":          1,
+		"remark":          args.Remark,
+		"add_type":        args.AddType,
+		"group_id":        args.GroupId,
+		"tag_ids":         tagIdsJson,
+		"tag_logic":       args.TagLogic,
+		"account_id":      accountId,
 	})
 	if err != nil {
 		g.Log().Debug(ctx, "Failed to create campaign:", err.Error())
@@ -404,6 +411,11 @@ func GetFilteredContacts(ctx context.Context, filter ContactFilter) ([]*entity.C
 func CreateTaskWithRecipients(ctx context.Context, req *v1.CreateTaskReq, addType int) (int, error) {
 	var taskId int
 	var err error
+	accountId := rbac.GetCurrentAccountId(ctx)
+	if accountId <= 0 {
+		return 0, gerror.New(public.LangCtx(ctx, "Account ID is required"))
+	}
+
 	err = g.DB().Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
 
 		now := time.Now().Unix()
@@ -436,6 +448,7 @@ func CreateTaskWithRecipients(ctx context.Context, req *v1.CreateTaskReq, addTyp
 			"group_id":        req.GroupId,
 			"tag_ids":         tagIdsJson,
 			"tag_logic":       req.TagLogic,
+			"account_id":      accountId,
 		})
 		if e != nil {
 			return gerror.New(public.LangCtx(ctx, "Failed to create task {}", e.Error()))

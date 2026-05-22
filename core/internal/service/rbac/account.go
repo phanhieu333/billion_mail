@@ -328,3 +328,19 @@ func GetCurrentAccount(ctx context.Context) (acc *model.Account, err error) {
 
 	return
 }
+
+// GetFilterAccountId returns 0 for admin (see all data) or the actual accountId for non-admin (see own data only).
+func GetFilterAccountId(ctx context.Context) int64 {
+	accountId := GetCurrentAccountId(ctx)
+	if accountId == 0 {
+		return 0
+	}
+	isAdmin, err := Account().IsAdmin(ctx, accountId)
+	if err != nil {
+		return accountId
+	}
+	if isAdmin {
+		return 0
+	}
+	return accountId
+}

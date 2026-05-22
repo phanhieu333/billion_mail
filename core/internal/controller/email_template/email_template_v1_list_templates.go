@@ -3,6 +3,7 @@ package email_template
 import (
 	"billionmail-core/internal/service/email_template"
 	"billionmail-core/internal/service/public"
+	"billionmail-core/internal/service/rbac"
 	"context"
 
 	"github.com/gogf/gf/v2/errors/gerror"
@@ -14,7 +15,8 @@ func (c *ControllerV1) ListTemplates(ctx context.Context, req *v1.ListTemplatesR
 
 	res = &v1.ListTemplatesRes{}
 
-	total, list, err := email_template.GetTemplatesWithPage(ctx, req.Page, req.PageSize, req.Keyword, req.AddType)
+	filterAccountId := rbac.GetFilterAccountId(ctx)
+	total, list, err := email_template.GetTemplatesWithPage(ctx, req.Page, req.PageSize, req.Keyword, req.AddType, filterAccountId)
 	if err != nil {
 		res.Code = 500
 		res.SetError(gerror.New(public.LangCtx(ctx, "Failed to get template list")))

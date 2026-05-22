@@ -55,6 +55,7 @@ type EmailTemplate struct {
 	Render     string `json:"render"      description:"Render Data"     orm:"render"`
 	CreateTime int    `json:"create_time" description:"Create Time"     orm:"create_time"`
 	UpdateTime int    `json:"update_time" description:"Update Time"     orm:"update_time"`
+	AccountId  int    `json:"account_id"  dc:"Account ID" orm:"account_id"`
 }
 
 // EmailTask Entity
@@ -90,6 +91,7 @@ type EmailTask struct {
 	TagIds          []int  `json:"tag_ids"         dc:"Tag IDs (parsed array)"`
 	TagLogic        string `json:"tag_logic"       dc:"Tag Logic (AND/OR/NOT)"`
 	UseTagFilter    int    `json:"use_tag_filter"  dc:"Use Tag Filter (0: no, 1: yes)"`
+	AccountId       int    `json:"account_id"      dc:"Account ID"`
 }
 
 // MarshalJSON implements custom JSON marshaling to convert TagIdsRaw to TagIds array

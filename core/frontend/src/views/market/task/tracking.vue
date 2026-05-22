@@ -12,6 +12,37 @@
 					</n-ellipsis>
 				</n-breadcrumb-item>
 			</n-breadcrumb>
+			<bt-time-range v-model:value="dateRange" default-type="last7days" @change="fetchTrackingStats">
+			</bt-time-range>
+		</div>
+
+		<div class="metrics-cards">
+			<metric-card
+				v-for="(item, key) in trackingStats"
+				:key="key"
+				:title="item.label"
+				:value="item.value"
+				:unit="item.unit">
+			</metric-card>
+		</div>
+
+		<div class="rate-charts-card">
+			<n-card :title="$t('overview.rate.openRate')">
+				<line-chart
+					chart-color="#1a519b"
+					:date-type="openRate.column_type"
+					:chart-name="$t('overview.rate.openRate')"
+					:chart-data="openRateData">
+				</line-chart>
+			</n-card>
+			<n-card :title="$t('overview.rate.clickRate')">
+				<line-chart
+					chart-color="#1a519b"
+					:date-type="clickRate.column_type"
+					:chart-name="$t('overview.rate.clickRate')"
+					:chart-data="clickRateData">
+				</line-chart>
+			</n-card>
 		</div>
 
 		<n-card>
@@ -60,9 +91,12 @@
 <script lang="tsx" setup>
 import { NTag } from 'naive-ui'
 import type { DataTableColumns } from 'naive-ui'
-import { formatTime } from '@/utils'
-import { getTaskDetails, getTaskRecipientTracking } from '@/api/modules/market/task'
-import { isObject, isArray } from '@/utils'
+import { formatTime, getDayTimeRange, isArray, isObject } from '@/utils'
+import { getTaskDetails, getTaskOverview, getTaskRecipientTracking } from '@/api/modules/market/task'
+import type { MailOverview, RateData } from '@/views/overview/types'
+
+import MetricCard from '@/views/overview/components/MetricCard.vue'
+import LineChart from '@/views/overview/components/LineChart.vue'
 
 const route = useRoute()
 const { t } = useI18n()
@@ -70,6 +104,7 @@ const { t } = useI18n()
 const id = computed(() => Number(route.params.id) || 0)
 
 const subject = ref('')
+const dateRange = ref(getDayTimeRange())
 const loading = ref(false)
 const tableList = ref<TrackingItem[]>([])
 const total = ref(0)
@@ -77,6 +112,23 @@ const page = ref(1)
 const pageSize = ref(20)
 const filterStatus = ref('all')
 const searchEmail = ref('')
+
+const trackingStats = reactive<RateData>({
+	opened: { label: t('overview.opened'), value: 0, unit: '' },
+	clicked: { label: t('overview.clicked'), value: 0, unit: '' },
+	open_rate: { label: t('overview.rate.openRate'), value: 0, unit: '%' },
+	click_rate: { label: t('overview.rate.clickRate'), value: 0, unit: '%' },
+})
+
+const openRate = ref<MailOverview['open_rate_chart']>({
+	column_type: 'hourly',
+	data: [],
+})
+
+const clickRate = ref<MailOverview['click_rate_chart']>({
+	column_type: 'hourly',
+	data: [],
+})
 
 interface TrackingItem {
 	recipient: string
@@ -148,6 +200,33 @@ const columns = computed<DataTableColumns<TrackingItem>>(() => [
 	},
 ])
 
+const getChartTime = (type: string, x: number) => {
+	let date = new Date()
+	let format = ''
+	if (type === 'hourly') {
+		date.setMinutes(0)
+		date.setSeconds(0)
+		date.setHours(x)
+		format = 'yyyy-MM-dd HH:mm'
+	} else if (type === 'daily') {
+		date = new Date(x * 1000)
+		format = 'yyyy-MM-dd'
+	}
+	return formatTime(date, format)
+}
+
+const openRateData = computed(() => {
+	return openRate.value.data.map(item => {
+		return [getChartTime(openRate.value.column_type, item.x), item.open_rate] as [string, number]
+	})
+})
+
+const clickRateData = computed(() => {
+	return clickRate.value.data.map(item => {
+		return [getChartTime(clickRate.value.column_type, item.x), item.click_rate] as [string, number]
+	})
+})
+
 async function fetchData() {
 	loading.value = true
 	try {
@@ -177,6 +256,23 @@ function handlePageSizeChange() {
 	fetchData()
 }
 
+async function fetchTrackingStats() {
+	const res = await getTaskOverview({
+		task_id: id.value,
+		start_time: Math.floor(dateRange.value[0] / 1000),
+		end_time: Math.floor(dateRange.value[1] / 1000),
+	})
+
+	if (isObject<MailOverview>(res)) {
+		trackingStats.opened.value = res.dashboard.opened
+		trackingStats.clicked.value = res.dashboard.clicked
+		trackingStats.open_rate.value = res.dashboard.open_rate
+		trackingStats.click_rate.value = res.dashboard.click_rate
+		openRate.value = res.open_rate_chart
+		clickRate.value = res.click_rate_chart
+	}
+}
+
 async function getDetails() {
 	const res = await getTaskDetails({ id: id.value })
 	if (isObject<{ subject: string }>(res)) {
@@ -185,5 +281,25 @@ async function getDetails() {
 }
 
 getDetails()
+fetchTrackingStats()
 fetchData()
 </script>
+
+<style lang="scss" scoped>
+.metrics-cards {
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+	margin-bottom: 20px;
+}
+
+.rate-charts-card {
+	display: flex;
+	gap: 20px;
+	margin-bottom: 20px;
+
+	:deep(.n-card) {
+		flex: 1;
+	}
+}
+</style>

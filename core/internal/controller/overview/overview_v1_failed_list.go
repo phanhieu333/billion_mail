@@ -3,6 +3,7 @@ package overview
 import (
 	"billionmail-core/internal/service/maillog_stat"
 	"billionmail-core/internal/service/public"
+	"billionmail-core/internal/service/rbac"
 	"context"
 	"fmt"
 	"github.com/gogf/gf/v2/util/gconv"
@@ -23,8 +24,10 @@ func (c *ControllerV1) FailedList(ctx context.Context, req *v1.FailedListReq) (r
 		return
 	}
 
+	filterAccountId := rbac.GetFilterAccountId(ctx)
+
 	overview := maillog_stat.NewOverview()
-	failedList := overview.FailedList(req.CampaignId, req.Domain, req.StartTime, req.EndTime)
+	failedList := overview.FailedList(req.CampaignId, req.Domain, req.StartTime, req.EndTime, filterAccountId)
 
 	err = gconv.Struct(failedList, &res.Data)
 
