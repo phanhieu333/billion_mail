@@ -23,6 +23,15 @@
 			:chart-data="bounceRateData">
 		</line-chart>
 	</n-card>
+	<n-card :title="$t('overview.unsubscribed')">
+		<line-chart
+			chart-color="#f0a020"
+			:date-type="unsubscribe.column_type"
+			:chart-name="$t('overview.unsubscribed')"
+			:chart-data="unsubscribeData"
+			y-axis-name="">
+		</line-chart>
+	</n-card>
 </template>
 
 <script setup lang="ts">
@@ -32,7 +41,7 @@ import { MailOverview } from '../types'
 
 import LineChart from './LineChart.vue'
 
-const { open, click, bounce } = defineProps({
+const { open, click, bounce, unsubscribe } = defineProps({
 	bounce: {
 		type: Object as PropType<MailOverview['bounce_rate_chart']>,
 		required: true,
@@ -43,6 +52,10 @@ const { open, click, bounce } = defineProps({
 	},
 	open: {
 		type: Object as PropType<MailOverview['open_rate_chart']>,
+		required: true,
+	},
+	unsubscribe: {
+		type: Object as PropType<MailOverview['unsubscribe_rate_chart']>,
 		required: true,
 	},
 })
@@ -77,6 +90,12 @@ const clickRateData = computed(() => {
 const bounceRateData = computed(() => {
 	return bounce.data.map(item => {
 		return [getChartTime(bounce.column_type, item.x), item.bounce_rate] as [string, number]
+	})
+})
+
+const unsubscribeData = computed(() => {
+	return unsubscribe.data.map(item => {
+		return [getChartTime(unsubscribe.column_type, item.x), item.unsubscribe_count] as [string, number]
 	})
 })
 </script>

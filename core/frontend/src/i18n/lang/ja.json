@@ -194,6 +194,7 @@
 		"opened": "開封済み",
 		"clicked": "クリック済み",
 		"bounced": "バウンス（送信失敗）",
+		"unsubscribed": "購読解除",
 		"delayedQueue": "遅延キュー",
 		"mailProviders": "メールプロバイダー",
 		"sendStats": "送信統計",
@@ -214,7 +215,8 @@
 		"rate": {
 			"openRate": "開封率",
 			"clickRate": "クリック率",
-			"bounceRate": "バウンス率"
+			"bounceRate": "バウンス率",
+			"unsubscribeRate": "購読解除率"
 		},
 		"sendFailDetails": {
 			"title": "送信失敗の詳細",
@@ -1108,13 +1110,16 @@
 			"statusOpened": "開封済み",
 			"statusClicked": "クリック済み",
 			"statusUnopened": "未開封",
+			"statusUnsubscribed": "購読解除済み",
 			"columns": {
 				"recipient": "受信者",
 				"sentTime": "送信時間",
 				"opened": "開封",
 				"openTime": "初回開封時間",
 				"clicked": "クリック",
-				"clickTime": "初回クリック時間"
+				"clickTime": "初回クリック時間",
+				"unsubscribed": "購読解除",
+				"unsubscribeTime": "購読解除時間"
 			}
 		}
 	},
@@ -1570,13 +1575,16 @@
 			"statusOpened": "開封済み",
 			"statusClicked": "クリック済み",
 			"statusUnopened": "未開封",
+			"statusUnsubscribed": "購読解除済み",
 			"columns": {
 				"recipient": "受信者",
 				"sentTime": "送信時間",
 				"opened": "開封",
 				"openTime": "初回開封時間",
 				"clicked": "クリック",
-				"clickTime": "初回クリック時間"
+				"clickTime": "初回クリック時間",
+				"unsubscribed": "購読解除",
+				"unsubscribeTime": "購読解除時間"
 			}
 		},
 		"loading": {

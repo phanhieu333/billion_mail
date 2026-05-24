@@ -8,7 +8,7 @@
 import { formatTime } from '@/utils'
 import { useThemeVars } from 'naive-ui'
 
-const { chartName, chartColor, dateType, chartData } = defineProps({
+const { chartName, chartColor, dateType, chartData, yAxisName, yAxisMax } = defineProps({
 	chartName: {
 		type: String,
 		required: true,
@@ -24,6 +24,14 @@ const { chartName, chartColor, dateType, chartData } = defineProps({
 	chartData: {
 		type: Array as PropType<[string, number][]>,
 		required: true,
+	},
+	yAxisName: {
+		type: String,
+		default: '%',
+	},
+	yAxisMax: {
+		type: Number,
+		default: undefined,
 	},
 })
 
@@ -57,7 +65,7 @@ const chartOptions = computed(() => {
 			},
 		},
 		yAxis: {
-			name: '%',
+			name: yAxisName,
 			type: 'value',
 			splitLine: {
 				show: true,
@@ -67,9 +75,7 @@ const chartOptions = computed(() => {
 					color: theme.value.borderColor,
 				},
 			},
-			max: () => {
-				return 100
-			},
+			...(yAxisMax !== undefined ? { max: yAxisMax } : {}),
 		},
 		series: [
 			{

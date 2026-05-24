@@ -42,7 +42,7 @@
 
 		<!-- Bottom Rate Charts Area -->
 		<div class="rate-charts-card">
-			<rate-chart-panel :bounce="bounceRate" :click="clickRate" :open="openRate" />
+			<rate-chart-panel :bounce="bounceRate" :click="clickRate" :open="openRate" :unsubscribe="unsubscribeRate" />
 		</div>
 
 		<fail-modal />
@@ -79,6 +79,7 @@ const rateData = reactive<RateData>({
 	open_rate: { label: t('overview.opened'), value: 0, unit: '%' },
 	click_rate: { label: t('overview.clicked'), value: 0, unit: '%' },
 	bounce_rate: { label: t('overview.bounced'), value: 0, unit: '%' },
+	unsubscribe_rate: { label: t('overview.unsubscribed'), value: 0, unit: '%' },
 })
 
 const delayedQueue = ref(0)
@@ -106,6 +107,11 @@ const clickRate = ref<MailOverview['click_rate_chart']>({
 })
 
 const openRate = ref<MailOverview['open_rate_chart']>({
+	column_type: 'hourly',
+	data: [],
+})
+
+const unsubscribeRate = ref<MailOverview['unsubscribe_rate_chart']>({
 	column_type: 'hourly',
 	data: [],
 })
@@ -158,6 +164,7 @@ async function fetchOverviewData() {
 		bounceRate.value = res.bounce_rate_chart
 		clickRate.value = res.click_rate_chart
 		openRate.value = res.open_rate_chart
+		unsubscribeRate.value = res.unsubscribe_rate_chart
 	}
 }
 

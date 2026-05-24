@@ -205,6 +205,7 @@
 		"opened": "已打开",
 		"clicked": "已点击",
 		"bounced": "已退回",
+		"unsubscribed": "已退订",
 		"delayedQueue": "延迟队列",
 		"mailProviders": "邮件提供商",
 		"sendStats": "发送统计",
@@ -225,7 +226,8 @@
 		"rate": {
 			"openRate": "打开率",
 			"clickRate": "点击率",
-			"bounceRate": "退回率"
+			"bounceRate": "退回率",
+			"unsubscribeRate": "退订率"
 		},
 		"sendFailDetails": {
 			"title": "发送失败详情",
@@ -440,13 +442,16 @@
 				"statusOpened": "已打开",
 				"statusClicked": "已点击",
 				"statusUnopened": "未打开",
+				"statusUnsubscribed": "已退订",
 				"columns": {
 					"recipient": "收件人",
 					"sentTime": "发送时间",
 					"opened": "已打开",
 					"openTime": "首次打开时间",
 					"clicked": "已点击",
-					"clickTime": "首次点击时间"
+					"clickTime": "首次点击时间",
+					"unsubscribed": "已退订",
+					"unsubscribeTime": "退订时间"
 				}
 			}
 		},
@@ -1661,13 +1666,16 @@
 			"statusOpened": "已打开",
 			"statusClicked": "已点击",
 			"statusUnopened": "未打开",
+			"statusUnsubscribed": "已退订",
 			"columns": {
 				"recipient": "收件人",
 				"sentTime": "发送时间",
 				"opened": "已打开",
 				"openTime": "首次打开时间",
 				"clicked": "已点击",
-				"clickTime": "首次点击时间"
+				"clickTime": "首次点击时间",
+				"unsubscribed": "已退订",
+				"unsubscribeTime": "退订时间"
 			}
 		},
 		"loading": {

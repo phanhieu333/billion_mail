@@ -27,7 +27,7 @@ func (c *ControllerV1) GetTaskRecipientTracking(ctx context.Context, req *v1.Get
 	if req.Recipient != "" {
 		baseQuery = baseQuery.WhereLike("ri.recipient", "%"+req.Recipient+"%")
 	}
-
+	//
 	switch req.Status {
 	case "opened":
 		baseQuery = baseQuery.Where("EXISTS (SELECT 1 FROM mailstat_opened mo WHERE mo.message_id = ri.message_id)")
@@ -35,6 +35,8 @@ func (c *ControllerV1) GetTaskRecipientTracking(ctx context.Context, req *v1.Get
 		baseQuery = baseQuery.Where("EXISTS (SELECT 1 FROM mailstat_clicked mc WHERE mc.message_id = ri.message_id)")
 	case "unopened":
 		baseQuery = baseQuery.Where("NOT EXISTS (SELECT 1 FROM mailstat_opened mo WHERE mo.message_id = ri.message_id)")
+	case "unsubscribed":
+		baseQuery = baseQuery.Where("EXISTS (SELECT 1 FROM unsubscribe_records ur WHERE ur.email = ri.recipient AND ur.task_id = ri.task_id)")
 	}
 
 	count, err := baseQuery.Count()
@@ -91,6 +93,16 @@ func (c *ControllerV1) GetTaskRecipientTracking(ctx context.Context, req *v1.Get
 				item.FirstClickTime = clickResult["first_time"].Int64()
 				item.ClickCount = clickResult["cnt"].Int()
 			}
+		}
+
+		unsubResult, _ := g.DB().Model("unsubscribe_records").
+			Where("email", row.Recipient).
+			Where("task_id", req.TaskId).
+			Fields("unsubscribe_time").
+			One()
+		if unsubResult != nil && !unsubResult.IsEmpty() {
+			item.IsUnsubscribed = true
+			item.UnsubscribeTime = unsubResult["unsubscribe_time"].Int64()
 		}
 
 		list = append(list, item)

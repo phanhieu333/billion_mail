@@ -1,7 +1,7 @@
 allowBuilds:
-  core-js: set this to true or false
-  cpu-features: set this to true or false
-  es5-ext: set this to true or false
-  esbuild: set this to true or false
-  ssh2: set this to true or false
-  vue-demi: set this to true or false
+  core-js: true
+  cpu-features: true
+  es5-ext: true
+  esbuild: true
+  ssh2: true
+  vue-demi: true

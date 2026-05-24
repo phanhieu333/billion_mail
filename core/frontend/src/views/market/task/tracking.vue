@@ -26,24 +26,33 @@
 			</metric-card>
 		</div>
 
-		<div class="rate-charts-card">
-			<n-card :title="$t('overview.rate.openRate')">
-				<line-chart
-					chart-color="#1a519b"
-					:date-type="openRate.column_type"
-					:chart-name="$t('overview.rate.openRate')"
-					:chart-data="openRateData">
-				</line-chart>
-			</n-card>
-			<n-card :title="$t('overview.rate.clickRate')">
-				<line-chart
-					chart-color="#1a519b"
-					:date-type="clickRate.column_type"
-					:chart-name="$t('overview.rate.clickRate')"
-					:chart-data="clickRateData">
-				</line-chart>
-			</n-card>
-		</div>
+	<div class="rate-charts-card">
+		<n-card :title="$t('overview.rate.openRate')">
+			<line-chart
+				chart-color="#1a519b"
+				:date-type="openRate.column_type"
+				:chart-name="$t('overview.rate.openRate')"
+				:chart-data="openRateData">
+			</line-chart>
+		</n-card>
+		<n-card :title="$t('overview.rate.clickRate')">
+			<line-chart
+				chart-color="#1a519b"
+				:date-type="clickRate.column_type"
+				:chart-name="$t('overview.rate.clickRate')"
+				:chart-data="clickRateData">
+			</line-chart>
+		</n-card>
+		<n-card :title="$t('overview.unsubscribed')">
+			<line-chart
+				chart-color="#f0a020"
+				:date-type="unsubscribeChart.column_type"
+				:chart-name="$t('overview.unsubscribed')"
+				:chart-data="unsubscribeChartData"
+				y-axis-name="">
+			</line-chart>
+		</n-card>
+	</div>
 
 		<n-card>
 			<div class="flex items-center gap-12px mb-16px">
@@ -93,7 +102,7 @@ import { NTag } from 'naive-ui'
 import type { DataTableColumns } from 'naive-ui'
 import { formatTime, getDayTimeRange, isArray, isObject } from '@/utils'
 import { getTaskDetails, getTaskOverview, getTaskRecipientTracking } from '@/api/modules/market/task'
-import type { MailOverview, RateData } from '@/views/overview/types'
+import type { MailOverview, RateData, UnsubscribeRateData } from '@/views/overview/types'
 
 import MetricCard from '@/views/overview/components/MetricCard.vue'
 import LineChart from '@/views/overview/components/LineChart.vue'
@@ -118,6 +127,8 @@ const trackingStats = reactive<RateData>({
 	clicked: { label: t('overview.clicked'), value: 0, unit: '' },
 	open_rate: { label: t('overview.rate.openRate'), value: 0, unit: '%' },
 	click_rate: { label: t('overview.rate.clickRate'), value: 0, unit: '%' },
+	unsubscribed: { label: t('overview.unsubscribed'), value: 0, unit: '' },
+	unsubscribe_rate: { label: t('overview.rate.unsubscribeRate'), value: 0, unit: '%' },
 })
 
 const openRate = ref<MailOverview['open_rate_chart']>({
@@ -126,6 +137,11 @@ const openRate = ref<MailOverview['open_rate_chart']>({
 })
 
 const clickRate = ref<MailOverview['click_rate_chart']>({
+	column_type: 'hourly',
+	data: [],
+})
+
+const unsubscribeChart = ref<MailOverview['unsubscribe_rate_chart']>({
 	column_type: 'hourly',
 	data: [],
 })
@@ -140,6 +156,8 @@ interface TrackingItem {
 	is_clicked: boolean
 	first_click_time: number
 	click_count: number
+	is_unsubscribed: boolean
+	unsubscribe_time: number
 }
 
 const statusOptions = computed(() => [
@@ -147,6 +165,7 @@ const statusOptions = computed(() => [
 	{ label: t('market.task.tracking.statusOpened'), value: 'opened' },
 	{ label: t('market.task.tracking.statusClicked'), value: 'clicked' },
 	{ label: t('market.task.tracking.statusUnopened'), value: 'unopened' },
+	{ label: t('market.task.tracking.statusUnsubscribed'), value: 'unsubscribed' },
 ])
 
 const columns = computed<DataTableColumns<TrackingItem>>(() => [
@@ -198,6 +217,22 @@ const columns = computed<DataTableColumns<TrackingItem>>(() => [
 		width: 170,
 		render: row => (row.first_click_time ? formatTime(row.first_click_time) : '--'),
 	},
+	{
+		key: 'is_unsubscribed',
+		title: t('market.task.tracking.columns.unsubscribed'),
+		width: 130,
+		render: row => (
+			<NTag size="small" bordered={false} type={row.is_unsubscribed ? 'warning' : 'default'}>
+				{row.is_unsubscribed ? t('market.task.tracking.yes') : t('market.task.tracking.no')}
+			</NTag>
+		),
+	},
+	{
+		key: 'unsubscribe_time',
+		title: t('market.task.tracking.columns.unsubscribeTime'),
+		width: 170,
+		render: row => (row.unsubscribe_time ? formatTime(row.unsubscribe_time * 1000) : '--'),
+	},
 ])
 
 const getChartTime = (type: string, x: number) => {
@@ -224,6 +259,12 @@ const openRateData = computed(() => {
 const clickRateData = computed(() => {
 	return clickRate.value.data.map(item => {
 		return [getChartTime(clickRate.value.column_type, item.x), item.click_rate] as [string, number]
+	})
+})
+
+const unsubscribeChartData = computed(() => {
+	return unsubscribeChart.value.data.map((item: UnsubscribeRateData) => {
+		return [getChartTime(unsubscribeChart.value.column_type, item.x), item.unsubscribe_count] as [string, number]
 	})
 })
 
@@ -268,8 +309,11 @@ async function fetchTrackingStats() {
 		trackingStats.clicked.value = res.dashboard.clicked
 		trackingStats.open_rate.value = res.dashboard.open_rate
 		trackingStats.click_rate.value = res.dashboard.click_rate
+		trackingStats.unsubscribed.value = res.dashboard.unsubscribed ?? 0
+		trackingStats.unsubscribe_rate.value = res.dashboard.unsubscribe_rate ?? 0
 		openRate.value = res.open_rate_chart
 		clickRate.value = res.click_rate_chart
+		unsubscribeChart.value = res.unsubscribe_rate_chart
 	}
 }
 

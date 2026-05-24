@@ -203,6 +203,7 @@
 		"opened": "Opened",
 		"clicked": "Clicked",
 		"bounced": "Bounced",
+		"unsubscribed": "Unsubscribed",
 		"delayedQueue": "Delayed Queue",
 		"mailProviders": "Mail Providers",
 		"sendStats": "Send Statistics",
@@ -223,7 +224,8 @@
 		"rate": {
 			"openRate": "Open Rate",
 			"clickRate": "Click Rate",
-			"bounceRate": "Bounce Rate"
+			"bounceRate": "Bounce Rate",
+			"unsubscribeRate": "Unsubscribe Rate"
 		},
 		"sendFailDetails": {
 			"title": "Send Failed Details",
@@ -438,13 +440,16 @@
 				"statusOpened": "Opened",
 				"statusClicked": "Clicked",
 				"statusUnopened": "Unopened",
+				"statusUnsubscribed": "Unsubscribed",
 				"columns": {
 					"recipient": "Recipient",
 					"sentTime": "Sent Time",
 					"opened": "Opened",
 					"openTime": "First Open Time",
 					"clicked": "Clicked",
-					"clickTime": "First Click Time"
+					"clickTime": "First Click Time",
+					"unsubscribed": "Unsubscribed",
+					"unsubscribeTime": "Unsubscribe Time"
 				}
 			}
 		},
@@ -1676,13 +1681,16 @@
 			"statusOpened": "Opened",
 			"statusClicked": "Clicked",
 			"statusUnopened": "Unopened",
+			"statusUnsubscribed": "Unsubscribed",
 			"columns": {
 				"recipient": "Recipient",
 				"sentTime": "Sent Time",
 				"opened": "Opened",
 				"openTime": "First Open Time",
 				"clicked": "Clicked",
-				"clickTime": "First Click Time"
+				"clickTime": "First Click Time",
+				"unsubscribed": "Unsubscribed",
+				"unsubscribeTime": "Unsubscribe Time"
 			}
 		},
 		"loading": {

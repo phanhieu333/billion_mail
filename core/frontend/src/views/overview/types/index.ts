@@ -5,6 +5,7 @@ export type MailOverview = {
 	open_rate_chart: MailRateChart<OpenRateData>
 	click_rate_chart: MailRateChart<ClickRateData>
 	bounce_rate_chart: MailRateChart<BounceRateData>
+	unsubscribe_rate_chart: MailRateChart<UnsubscribeRateData>
 }
 
 export type MailDashboard = {
@@ -18,6 +19,8 @@ export type MailDashboard = {
 	opened: number
 	sends: number
 	delayed_queue: number
+	unsubscribed: number
+	unsubscribe_rate: number
 }
 
 export type MailProvider = {
@@ -69,6 +72,11 @@ export type BounceRateData = {
 
 export type OpenRateData = {
 	open_rate: number
+	x: number
+}
+
+export type UnsubscribeRateData = {
+	unsubscribe_count: number
 	x: number
 }
 

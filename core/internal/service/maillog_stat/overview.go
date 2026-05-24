@@ -90,12 +90,13 @@ func (o *Overview) Overview(campaignID int64, domain string, startTime, endTime 
 	}
 
 	return map[string]interface{}{
-		"dashboard":         o.overviewDashboard(campaignID, domain, startTime, endTime, aid),
-		"mail_providers":    o.overviewProviders(campaignID, domain, startTime, endTime, aid),
-		"send_mail_chart":   o.chartSendMail(campaignID, domain, startTime, endTime, aid),
-		"bounce_rate_chart": o.chartBounceRate(campaignID, domain, startTime, endTime, aid),
-		"open_rate_chart":   o.chartOpenRate(campaignID, domain, startTime, endTime, aid),
-		"click_rate_chart":  o.chartClickRate(campaignID, domain, startTime, endTime, aid),
+		"dashboard":              o.overviewDashboard(campaignID, domain, startTime, endTime, aid),
+		"mail_providers":         o.overviewProviders(campaignID, domain, startTime, endTime, aid),
+		"send_mail_chart":        o.chartSendMail(campaignID, domain, startTime, endTime, aid),
+		"bounce_rate_chart":      o.chartBounceRate(campaignID, domain, startTime, endTime, aid),
+		"open_rate_chart":        o.chartOpenRate(campaignID, domain, startTime, endTime, aid),
+		"click_rate_chart":       o.chartClickRate(campaignID, domain, startTime, endTime, aid),
+		"unsubscribe_rate_chart": o.chartUnsubscribeRate(campaignID, domain, startTime, endTime, aid),
 	}
 }
 
@@ -130,6 +131,7 @@ func (o *Overview) overviewDashboard(campaignID int64, domain string, startTime,
 		"clicked":       0,
 		"bounced":       0,
 		"delayed_queue": 0,
+		"unsubscribed":  0,
 	}
 
 	result, err := query.One()
@@ -158,6 +160,25 @@ func (o *Overview) overviewDashboard(campaignID int64, domain string, startTime,
 	} else {
 		aggregate["open_rate"] = 0
 		aggregate["click_rate"] = 0
+	}
+
+	// unsubscribed count from unsubscribe_records
+	unsubQuery := g.DB().Model("unsubscribe_records")
+	if campaignID > 0 {
+		unsubQuery = unsubQuery.Where("task_id", campaignID)
+	}
+	if startTime > 0 {
+		unsubQuery = unsubQuery.WhereGTE("unsubscribe_time", startTime)
+	}
+	if endTime > 0 {
+		unsubQuery = unsubQuery.WhereLTE("unsubscribe_time", endTime)
+	}
+	unsubCount, _ := unsubQuery.Count()
+	aggregate["unsubscribed"] = unsubCount
+	if aggregate["sends"].(int) > 0 {
+		aggregate["unsubscribe_rate"] = public.Round(float64(unsubCount)/float64(aggregate["sends"].(int))*100, 2)
+	} else {
+		aggregate["unsubscribe_rate"] = 0
 	}
 
 	// delayed_queue
@@ -639,6 +660,64 @@ func (o *Overview) chartClickRate(campaignID int64, domain string, startTime, en
 
 	fillItem := map[string]interface{}{
 		"click_rate": 0.0,
+	}
+
+	return map[string]interface{}{
+		"column_type": columnType,
+		"data":        o.fillChartData(results, fillItem, columnType, "x", startTime, endTime),
+	}
+}
+
+func (o *Overview) chartUnsubscribeRate(campaignID int64, domain string, startTime, endTime int64, accountId int64) map[string]interface{} {
+	startTime, endTime = o.filterAndPrepareTimeSection(startTime, endTime)
+
+	columnType, _ := o.prepareChartData(startTime, endTime)
+
+	var xField string
+	switch columnType {
+	case "hourly":
+		xField = "EXTRACT(HOUR FROM TO_TIMESTAMP(unsubscribe_time))::integer as x"
+	case "monthly":
+		xField = "TO_CHAR(TO_TIMESTAMP(unsubscribe_time), 'YYYY-MM') as x"
+	default:
+		xField = "TO_CHAR(TO_TIMESTAMP(unsubscribe_time), 'YYYY-MM-DD') as x"
+	}
+
+	query := g.DB().Model("unsubscribe_records").
+		Fields(xField).
+		Fields("COUNT(*) as unsubscribe_count")
+
+	if campaignID > 0 {
+		query = query.Where("task_id", campaignID)
+	}
+	if accountId > 0 {
+		query = query.Where("task_id IN (SELECT id FROM email_tasks WHERE account_id = ?)", accountId)
+	}
+	if startTime > 0 {
+		query = query.WhereGTE("unsubscribe_time", startTime)
+	}
+	if endTime > 0 {
+		query = query.WhereLTE("unsubscribe_time", endTime)
+	}
+
+	query = query.Group("x").Order("x")
+
+	rs, err := query.All()
+	if err != nil {
+		g.Log().Error(context.Background(), err)
+		return map[string]interface{}{
+			"column_type": columnType,
+			"data":        []map[string]interface{}{},
+		}
+	}
+
+	results := make([]map[string]interface{}, 0, len(rs))
+	for _, item := range rs {
+		results = append(results, item.Map())
+	}
+
+	fillItem := map[string]interface{}{
+		"unsubscribe_count": 0,
 	}
 
 	return map[string]interface{}{
